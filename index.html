@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier — votre bureau</title>
+<meta name="description" content="Atelier réunit vos boîtes mail, votre agenda, vos tâches et vos finances dans un seul espace de travail.">
+<meta name="theme-color" content="#F2EEE6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Ouvrir le menu">
+    <span></span><span></span>
+  </button>
+  <a class="wordmark" href="#/home">Atelier<span class="dot"></span></a>
+  <div class="topbar-right">
+    <button class="search-trigger" id="searchTrigger">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <span>Rechercher</span>
+      <kbd>⌘K</kbd>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+    </button>
+    <div class="avatar" id="avatarBtn" title="Alfred Gibeau-Ahoussinou">AG</div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <nav class="nav" aria-label="Navigation principale">
+      <p class="nav-label">Espace</p>
+      <a href="#/home" data-route="home"><span class="nav-ico">01</span>Vue d'ensemble</a>
+      <a href="#/mail" data-route="mail"><span class="nav-ico">02</span>Boîte unifiée<span class="badge" id="unreadBadge">0</span></a>
+      <a href="#/agenda" data-route="agenda"><span class="nav-ico">03</span>Agenda</a>
+      <a href="#/tasks" data-route="tasks"><span class="nav-ico">04</span>Tâches<span class="badge" id="taskBadge">0</span></a>
+      <a href="#/money" data-route="money"><span class="nav-ico">05</span>Finances</a>
+      <a href="#/jobs" data-route="jobs"><span class="nav-ico">06</span>Candidatures</a>
+      <p class="nav-label">Système</p>
+      <a href="#/accounts" data-route="accounts"><span class="nav-ico">07</span>Comptes</a>
+      <a href="#/settings" data-route="settings"><span class="nav-ico">08</span>Réglages</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="acct-mini">
+        <span class="acct-dot live"></span>
+        <div>
+          <p class="acct-name">alfred.ahoussinou@gmail.com</p>
+          <p class="acct-meta">Personnel · synchronisé</p>
+        </div>
+      </div>
+      <div class="acct-mini">
+        <span class="acct-dot idle"></span>
+        <div>
+          <p class="acct-name">contact@proday.fr</p>
+          <p class="acct-meta">PRODAY · à connecter</p>
+        </div>
+      </div>
+      <p class="sidebar-note">v1.0 · <span id="clock">--:--</span></p>
+    </div>
+  </aside>
+
+  <main class="main" id="main" tabindex="-1">
+    <div id="view" class="view" aria-live="polite"></div>
+  </main>
+</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-backdrop" data-close-palette></div>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Recherche globale">
+    <div class="palette-input">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+      <input id="paletteInput" type="text" placeholder="Rechercher un mail, une tâche, une date…" autocomplete="off" spellcheck="false">
+      <kbd>esc</kbd>
+    </div>
+    <div class="palette-results" id="paletteResults"></div>
+    <div class="palette-foot">
+      <span>↑ ↓ pour naviguer</span><span>↵ pour ouvrir</span>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
