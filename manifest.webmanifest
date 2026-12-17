@@ -1,0 +1,13 @@
+{
+  "name": "Atelier — votre bureau",
+  "short_name": "Atelier",
+  "description": "Vos boîtes mail, votre agenda, vos tâches et vos finances dans un seul espace de travail.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F2EEE6",
+  "theme_color": "#F2EEE6",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
